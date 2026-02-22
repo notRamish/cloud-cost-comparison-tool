@@ -1,5 +1,4 @@
 # Cloud Cost Comparison Tool
-## Demo Video: https://youtu.be/kedJAHApHrc
 
 **A tiered cloud cost estimator and comparison engine built with Flask and SQLite.**
 
