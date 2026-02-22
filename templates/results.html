@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Results
+{% endblock %}
+
+{% block main %}
+<div class="container py-5 text-center">
+    <h2>Cost Calculation Results:</h2>
+    <table class="table table-bordered mt-4">
+        <thead>
+            <tr>
+                <th>Cloud Provider</th>
+                <th>Compute Cost</th>
+                <th>Storage Cost</th>
+                <th>Transfer Cost</th>
+                <th>Total Monthly Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for provider, costs in results.items() %}
+            <tr {% if provider == cheapest %} class="table-success" {% endif %}>
+                <td>{{ provider }}</td>
+                <td>{{ costs.compute_cost | usd }}</td>
+                <td>{{ costs.storage_cost | usd }}</td>
+                <td>{{ costs.transfer_cost | usd }}</td>
+                <td><strong>{{ costs.total | usd }}</strong></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    <a href="/" class="btn btn-primary" autofocus>
+        Back to main page
+    </a>
+</div>
+{% endblock %}

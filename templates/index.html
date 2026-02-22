@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Cloud Cost Calculator
+{% endblock %}
+
+{% block main %}
+<div style="background-color: #8693ab; padding: 20px;">
+    <h1 id="main-heading" style="text-align: center;">Cloud Cost Calculator</h1>
+</div>
+<br>
+<div class="container">
+    <form action="/calculate" method="POST" style="display: flex; flex-direction: column; align-items: center; gap: 10px;" type="mb-3">
+        <label for="instances">Number of Instances:</label>
+        <input type="number" id="instances" name="instances" step="1" required min="0">
+
+        <label for="hours">Hours per instance:</label>
+        <input type="number" id="hours" name="hours" step="0.01" required min="0">
+
+        <label for="storage">Storage (GB):</label>
+        <input type="number" id="storage" name="storage" step="0.01" required min="0">
+
+        <label for="transfer">Bandwidth (GB):</label>
+        <input type="number" id="transfer" name="transfer" step="0.01" required min="0">
+
+        <button class="btn btn-primary" type="submit">Calculate Cost</button>
+    </form>
+</div>
+<br>
+<hr>
+<div style="background-color: #f8f9fa; padding: 20px;">
+    <h2 style="text-align: center;">Previous Estimates:</h2>
+    <subtitle style="color: gray" class="text-center">*Only cheapest ones are stored</subtitle>
+
+    <table id="estimates-table" class="table table-striped">
+    <thead>
+        <tr>
+            <th>S.No.</th>
+            <th>Provider Name</th>
+            <th>Compute Cost</th>
+            <th>Storage Cost</th>
+            <th>Transfer Cost</th>
+            <th>Total Cost</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Looping through the database entries to display them in this table -->
+        {% for row in estimates %}
+        <tr id="row-{{ row.id }}">
+            <td>{{ loop.index }}</td>
+            <td>{{ row.cloud_provider }}</td>
+            <td>{{ row.compute_cost | usd }}</td>
+            <td>{{ row.storage_cost | usd }}</td>
+            <td>{{ row.transfer_cost | usd }}</td>
+            <td>{{ row.total | usd }}</td>
+            <td>
+                <input name="id" type="hidden" value="{{ row.id }}">
+                <button style="background: none; border: none;" onclick="deleteEstimate('{{ row.id }}')"><img src="static/bin.png" alt="Delete" width="20" height="20"></button>
+            </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+</div>
+{% endblock %}
